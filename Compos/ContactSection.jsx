@@ -78,7 +78,7 @@ export default function Contact() {
 
         <div className="grid lg:grid-cols-5 items-center p-2 bg-white [box-shadow:0_2px_10px_-3px_rgba(115,120,131,0.6)] rounded-lg mt-12">
           {/* Left side */}
-          <div className="lg:col-span-2 bg-gold-500 rounded-lg p-6 h-full  relative overflow-hidden">
+          <div className="lg:col-span-2 bg-gold-500 rounded-lg p-6 min-h-[45vh] h-full  relative overflow-hidden">
             <h3 className="text-[24px] text-[#071133] font-semibold">Get in touch</h3>
             <p className="text-[17px] text-[#fff] leading-relaxed mt-1">
               Let’s connect! Fill out the form below or drop us a message.
@@ -113,7 +113,7 @@ export default function Contact() {
                   </Link>
                 </li>
                 <li className="bg-white hover:bg-slate-200 h-9 w-9 cursor-pointer rounded-full flex items-center justify-center shrink-0">
-                  <Link href="https://www.instagram.com/" target='_blank'>
+                  <Link href="https://www.instagram.com/nutberryfood/?igsh=M3h6OHZrcTc2ZXNq&utm_source=ig_contact_invite#" target='_blank'>
                     <FaInstagram className='text-[#071133] size-5' />
                   </Link>
                 </li>

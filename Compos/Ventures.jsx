@@ -41,7 +41,7 @@ const ventures = [
   },
   {
     name: "Soyafab Private Limited",
-    industry: "Textiles & Manufacturing",
+    industry: "Food Processing",
     description: "Innovating in eco-friendly textile production with a focus on sustainability.",
     img: "/ventures/sf.png",
     color: "bg-green-500",

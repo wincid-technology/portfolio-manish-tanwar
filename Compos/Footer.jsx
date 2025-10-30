@@ -1,47 +1,73 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
+import { gsap } from 'gsap'
+import ScrollToPlugin from 'gsap/ScrollToPlugin'
+
+gsap.registerPlugin(ScrollToPlugin)
 
 export default function Footer() {
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id)
+    if (element) {
+      gsap.to(window, {
+        scrollTo: { y: element, offsetY: 60 }, // adjust offset for fixed navbar
+        duration: 0.1,
+        ease: 'power3.out',
+      })
+    }
+  }
+
   return (
     <footer className="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 py-10 px-10 tracking-wide">
       <div className="max-w-screen-xl mx-auto">
         <div className="flex flex-wrap items-center md:justify-between max-md:flex-col gap-6">
           {/* Logo */}
           <div>
-            <Link href="/">
+            <button onClick={() => scrollToSection('home')}>
               <Image
                 src="/logo/mt2-white.png"
                 alt="logo"
-                width={1000} // equivalent to w-36
+                width={1000}
                 height={1000}
                 className="w-20"
               />
-            </Link>
+            </button>
           </div>
 
           {/* Navigation Links */}
           <ul className="flex items-center justify-center flex-wrap gap-y-2 md:justify-end space-x-6">
             <li>
-              <Link href="/" className="text-[#1D2955] hover:opacity-80 font-semibold text-base">
+              <button
+                onClick={() => scrollToSection('home')}
+                className="text-[#1D2955] hover:opacity-80 font-semibold text-base cursor-pointer"
+              >
                 Home
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href="/about" className="text-[#1D2955] hover:opacity-80 font-semibold text-base">
+              <button
+                onClick={() => scrollToSection('about')}
+                className="text-[#1D2955] hover:opacity-80 font-semibold text-base cursor-pointer"
+              >
                 About
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href="/services" className="text-[#1D2955] hover:opacity-80 font-semibold text-base">
-                Services
-              </Link>
+              <button
+                onClick={() => scrollToSection('ventures')}
+                className="text-[#1D2955] hover:opacity-80 font-semibold text-base cursor-pointer"
+              >
+                Ventures
+              </button>
             </li>
             <li>
-              <Link href="/contact" className="text-[#1D2955] hover:opacity-80 font-semibold text-base">
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="text-[#1D2955] hover:opacity-80 font-semibold text-base cursor-pointer"
+              >
                 Contact
-              </Link>
+              </button>
             </li>
           </ul>
         </div>
