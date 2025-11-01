@@ -3,37 +3,39 @@
 import CardNav from "@/othercomponents/CardNav";
 
 export default function Navbar(){
-  const items = [
-    {
-      label: "About", 
-      bgColor: "#F59E0B",
-      textColor: "#1D2955",
-      links: [
-        { label: "Featured", ariaLabel: "Featured Projects" },
-        { label: "Case Studies", ariaLabel: "Project Case Studies" }
-      ]
-    },
-    {
-      label: "Ventures",
-      bgColor: "#FBBF24", 
-      textColor: "#1D2955",
-      links: [
-        { label: "Email", ariaLabel: "Email us" },
-        { label: "Twitter", ariaLabel: "Twitter" },
-        { label: "LinkedIn", ariaLabel: "LinkedIn" }
-      ]
-    },
-    {
-      label: "Contact",
-      bgColor: "#FCD34D", 
-      textColor: "#1D2955",
-      links: [
-        { label: "Email", ariaLabel: "Email us" },
-        { label: "Twitter", ariaLabel: "Twitter" },
-        { label: "LinkedIn", ariaLabel: "LinkedIn" }
-      ]
-    }
-  ];
+const items = [
+  {
+    label: "About",
+    bgColor: "#F59E0B",
+    textColor: "#1D2955",
+    links: [
+      { label: "2010", target: "about" },
+      { label: "2015", target: "about" },
+      { label: "2020", target: "about" },
+    ],
+  },
+  {
+    label: "Ventures",
+    bgColor: "#FBBF24",
+    textColor: "#1D2955",
+    links: [
+      { label: "Kaju Basket", target: "ventures" },
+      { label: "Nutberry", target: "ventures" },
+      { label: "Aptech", target: "ventures" },
+    ],
+  },
+  {
+    label: "Contact",
+    bgColor: "#FCD34D",
+    textColor: "#1D2955",
+    links: [
+      { label: "Whatsapp", target: "contact" },
+      { label: "Instagram", target: "contact" },
+      { label: "LinkedIn", target: "contact" },
+    ],
+  },
+];
+
 
   return (
     <CardNav

@@ -154,19 +154,19 @@ const CardNav = ({
   };
 
   const scrollToSection = (id) => {
+    if (typeof window === 'undefined') return; // ✅ Prevents server crash
+
     const element = document.getElementById(id);
-    if (element) {
-      // GSAP ke saath smooth scroll (reliable inside animated nav)
-      gsap.to(window, {
-        scrollTo: {
-          y: element,
-          offsetY: 60 // agar navbar fixed hai, adjust offset
-        },
-        duration: 0.1,
-        ease: 'power2.out',
-      });
-    }
+    if (!element) return;
+
+    // ✅ GSAP smooth scroll (with offset)
+    gsap.to(window, {
+      scrollTo: { y: element, offsetY: 80 },
+      duration: 1,
+      ease: 'power2.out',
+    });
   };
+
 
 
   return (
@@ -235,7 +235,6 @@ const CardNav = ({
           aria-hidden={!isExpanded}
         >
           {(items || []).slice(0, 3).map((item, idx) => (
-
             <div
               key={`${item.label}-${idx}`}
               className="nav-card select-none relative flex flex-col gap-2 p-[12px_16px] rounded-[calc(0.75rem-0.2rem)] min-w-0 flex-[1_1_auto] h-auto min-h-[30px] md:h-full md:min-h-0 md:flex-[1_1_0%]"
@@ -246,7 +245,7 @@ const CardNav = ({
                 {item.label}
               </div>
               <Spotlight
-                className='bg-white blur-2xl'
+                className="bg-white blur-2xl"
                 size={60}
                 springOptions={{
                   bounce: 0.3,
@@ -255,19 +254,39 @@ const CardNav = ({
               />
               <div className="nav-card-links mt-auto flex flex-col gap-[2px]">
                 {item.links?.map((lnk, i) => (
-                  <a
-                    key={`${lnk.label}-${i}`}
-                    className="nav-card-link font-semibold inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
-                    href={lnk.href}
-                    aria-label={lnk.ariaLabel}
-                  >
-                    <GoArrowUpRight className="nav-card-link-icon shrink-0" aria-hidden="true" />
-                    {lnk.label}
-                  </a>
+                  <div className="nav-card-links mt-auto flex flex-col gap-[2px]"><div className="nav-card-links mt-auto flex flex-col gap-[2px]">
+                    {item.links?.map((lnk, i) => (
+                      <a
+                        key={i}
+                        href={`#${lnk.target}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          const section = document.getElementById(lnk.target);
+                          if (section) {
+                            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }
+                          // Close menu after scroll
+                          setTimeout(() => {
+                            if (isExpanded) toggleMenu();
+                          }, 300);
+                        }}
+                        className="nav-card-link font-semibold inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
+                      >
+                        <GoArrowUpRight className="nav-card-link-icon shrink-0" aria-hidden="true" />
+                        {lnk.label}
+                      </a>
+ 
+                    ))}
+                  </div>
+                  </div>
+
+
                 ))}
               </div>
+
             </div>
           ))}
+
         </div>
       </nav>
     </div>
