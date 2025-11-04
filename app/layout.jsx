@@ -5,7 +5,7 @@ import SmoothScroll from "@/othercomponents/SmoothScroll";
 import { Toaster } from "react-hot-toast";
 
 export const metadata = {
-  title: "Meet Me - Manish Tanwar",
+  title: "Manish Tanwar - Portfolio",
 };
 
 export default function RootLayout({ children }) {
