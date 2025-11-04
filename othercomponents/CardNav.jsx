@@ -253,35 +253,31 @@ const CardNav = ({
                 }}
               />
               <div className="nav-card-links mt-auto flex flex-col gap-[2px]">
-                {item.links?.map((lnk, i) => (
-                  <div className="nav-card-links mt-auto flex flex-col gap-[2px]"><div className="nav-card-links mt-auto flex flex-col gap-[2px]">
-                    {item.links?.map((lnk, i) => (
-                      <a
-                        key={i}
-                        href={`#${lnk.target}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          const section = document.getElementById(lnk.target);
-                          if (section) {
-                            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }
-                          // Close menu after scroll
-                          setTimeout(() => {
-                            if (isExpanded) toggleMenu();
-                          }, 300);
-                        }}
-                        className="nav-card-link font-semibold inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
-                      >
-                        <GoArrowUpRight className="nav-card-link-icon shrink-0" aria-hidden="true" />
-                        {lnk.label}
-                      </a>
- 
-                    ))}
-                  </div>
-                  </div>
+                <div className="nav-card-links mt-auto flex flex-col gap-[2px]"><div className="nav-card-links mt-auto flex flex-col gap-[2px]">
+                  {item.links?.map((lnk, i) => (
+                    <a
+                      key={i}
+                      href={`#${lnk.target}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const section = document.getElementById(lnk.target);
+                        if (section) {
+                          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                        // Close menu after scroll
+                        setTimeout(() => {
+                          if (isExpanded) toggleMenu();
+                        }, 300);
+                      }}
+                      className="nav-card-link font-semibold inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
+                    >
+                      <GoArrowUpRight className="nav-card-link-icon shrink-0" aria-hidden="true" />
+                      {lnk.label}
+                    </a>
 
-
-                ))}
+                  ))}
+                </div>
+                </div>  
               </div>
 
             </div>
